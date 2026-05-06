@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор КП — Дживио</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: -apple-system, 'Segoe UI', sans-serif;
+  background: linear-gradient(160deg, #f7f0ff 0%, #ffdbf1 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px 64px;
+}
+
+.shell {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── header ── */
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #410032;
+  letter-spacing: -0.5px;
+}
+.logo span { color: #c060a8; }
+
+/* ── card ── */
+.card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 4px 32px rgba(65,0,50,.08);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #410032;
+}
+
+/* ── field ── */
+.field { display: flex; flex-direction: column; gap: 8px; }
+label { font-size: 13px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: .05em; }
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #e8d5f0;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #1a001a;
+  outline: none;
+  transition: border-color .15s;
+}
+input[type="text"]:focus { border-color: #c060a8; }
+input[type="text"]::placeholder { color: #bbb; }
+
+/* ── toggle groups ── */
+.toggles { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.toggle input { display: none; }
+.toggle label {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1.5px solid #e8d5f0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all .15s;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.toggle input:checked + label {
+  background: #410032;
+  border-color: #410032;
+  color: #fff;
+}
+
+/* ── button ── */
+.btn {
+  padding: 14px 28px;
+  background: #410032;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn:hover { background: #5a0046; }
+.btn:active { transform: scale(.98); }
+.btn:disabled { background: #c9a8c0; cursor: not-allowed; transform: none; }
+
+/* ── spinner ── */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2.5px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  display: none;
+}
+.btn.loading .spinner { display: block; }
+.btn.loading .btn-text { opacity: .7; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── error ── */
+.error {
+  background: #fff0f0;
+  border: 1.5px solid #ffc0c0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #c00;
+  display: none;
+}
+.error.visible { display: block; }
+
+/* ── preview ── */
+.preview-wrap {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+.preview-wrap.visible { display: flex; }
+
+.preview-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.preview-img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(65,0,50,.12);
+  display: block;
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #f7f0ff;
+  border: 1.5px solid #e0c8f8;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #410032;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s;
+  width: fit-content;
+}
+.download-btn:hover { background: #ede0fc; }
+
+/* ── checkbox toggles ── */
+.check-toggle input { display: none; }
+.check-toggle label {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1.5px solid #e8d5f0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all .15s;
+}
+.check-toggle input:checked + label {
+  background: #410032;
+  border-color: #410032;
+  color: #fff;
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="logo">Дживио <span>КП</span></div>
+
+  <div class="card">
+    <h1>Генератор коммерческого предложения</h1>
+
+    <div class="field">
+      <label>Ссылка на таблицу</label>
+      <input type="text" id="sheet_url"
+             placeholder="https://docs.google.com/spreadsheets/d/…">
+    </div>
+
+    <div class="field">
+      <label>Периоды</label>
+      <div class="toggles">
+        <div class="check-toggle">
+          <input type="checkbox" name="period" id="p-1" value="1 мес">
+          <label for="p-1">1 месяц</label>
+        </div>
+        <div class="check-toggle">
+          <input type="checkbox" name="period" id="p-3" value="3 мес">
+          <label for="p-3">3 месяца</label>
+        </div>
+        <div class="check-toggle">
+          <input type="checkbox" name="period" id="p-6" value="6 мес" checked>
+          <label for="p-6">6 месяцев</label>
+        </div>
+        <div class="check-toggle">
+          <input type="checkbox" name="period" id="p-12" value="12 мес" checked>
+          <label for="p-12">12 месяцев</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Режим слайда</label>
+      <div class="toggles">
+        <div class="toggle">
+          <input type="radio" name="mode" id="mode-full" value="full" checked>
+          <label for="mode-full">Полный</label>
+        </div>
+        <div class="toggle">
+          <input type="radio" name="mode" id="mode-simplified" value="simplified">
+          <label for="mode-simplified">Упрощённый</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Формат</label>
+      <div class="toggles">
+        <div class="toggle">
+          <input type="radio" name="format" id="fmt-jpeg" value="jpeg" checked>
+          <label for="fmt-jpeg">JPEG</label>
+        </div>
+        <div class="toggle">
+          <input type="radio" name="format" id="fmt-pptx" value="pptx">
+          <label for="fmt-pptx">PPTX</label>
+        </div>
+        <div class="toggle">
+          <input type="radio" name="format" id="fmt-html" value="html">
+          <label for="fmt-html">HTML (превью)</label>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" id="generate-btn" onclick="generate()">
+      <div class="spinner"></div>
+      <span class="btn-text">Сгенерировать</span>
+    </button>
+
+    <div class="error" id="error-box"></div>
+  </div>
+
+  <div class="preview-wrap" id="preview-wrap">
+    <div class="preview-label">Результат</div>
+    <img class="preview-img" id="preview-img" src="" alt="Слайд" style="display:none">
+    <iframe id="preview-iframe" style="width:100%;height:360px;border:none;border-radius:12px;display:none;box-shadow:0 2px 16px rgba(65,0,50,.12)"></iframe>
+    <a class="download-btn" id="download-link" href="#" download>
+      ↓ Скачать файл
+    </a>
+  </div>
+
+</div>
+
+<script>
+async function generate() {
+  const url = document.getElementById('sheet_url').value.trim();
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  const format = document.querySelector('input[name="format"]:checked').value;
+  const periods = [...document.querySelectorAll('input[name="period"]:checked')].map(el => el.value);
+  const btn = document.getElementById('generate-btn');
+  const errBox = document.getElementById('error-box');
+  const previewWrap = document.getElementById('preview-wrap');
+  const previewImg = document.getElementById('preview-img');
+  const previewIframe = document.getElementById('preview-iframe');
+  const downloadLink = document.getElementById('download-link');
+
+  if (!url) { showError('Вставьте ссылку на таблицу'); return; }
+  if (!periods.length) { showError('Выберите хотя бы один период'); return; }
+
+  // reset
+  errBox.className = 'error';
+  previewWrap.className = 'preview-wrap';
+  previewImg.style.display = 'none';
+  previewIframe.style.display = 'none';
+  btn.className = 'btn loading';
+  btn.disabled = true;
+
+  try {
+    const resp = await fetch('/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sheet_url: url, mode, format, periods }),
+    });
+
+    if (!resp.ok) {
+      const data = await resp.json().catch(() => ({}));
+      throw new Error(data.detail || `Ошибка ${resp.status}`);
+    }
+
+    const blob = await resp.blob();
+    const objectUrl = URL.createObjectURL(blob);
+
+    if (format === 'jpeg') {
+      previewImg.src = objectUrl;
+      previewImg.style.display = 'block';
+      downloadLink.href = objectUrl;
+      downloadLink.download = 'slide.jpg';
+    } else if (format === 'html') {
+      previewIframe.src = objectUrl;
+      previewIframe.style.display = 'block';
+      downloadLink.href = objectUrl;
+      downloadLink.download = 'slide.html';
+    } else {
+      downloadLink.href = objectUrl;
+      downloadLink.download = 'slide.pptx';
+    }
+
+    previewWrap.className = 'preview-wrap visible';
+
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    btn.className = 'btn';
+    btn.disabled = false;
+  }
+}
+
+function showError(msg) {
+  const box = document.getElementById('error-box');
+  box.textContent = msg;
+  box.className = 'error visible';
+}
+
+document.getElementById('sheet_url').addEventListener('keydown', e => {
+  if (e.key === 'Enter') generate();
+});
+</script>
+</body>
+</html>
