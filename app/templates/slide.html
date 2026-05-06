@@ -15,16 +15,11 @@ body {
   align-items: center;
   justify-content: center;
   font-family: 'Inter', -apple-system, sans-serif;
-  font-size: {{ font_size }}px;
-  /* gradient background */
   background: linear-gradient(to top, #ffdbf1 20%, #f7f0ff 60%);
   position: relative;
 }
 
-/* ── decorative SVG noise overlays (color-burn) ──────────────────────────── */
-body::before,
-body::after,
-.bg-noise-3 {
+body::before, body::after, .bg-noise-3 {
   content: '';
   position: absolute;
   inset: 0;
@@ -41,7 +36,6 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1920 1080' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'%3E%3Cg transform='matrix(41.143 79.8 -430.18 70.175 548.57 211.71)' opacity='0.4'%3E%3Crect height='40.228' width='157.56' fill='url(%23g3)' shape-rendering='crispEdges'/%3E%3C/g%3E%3Cdefs%3E%3ClinearGradient id='g3' gradientUnits='userSpaceOnUse' x2='5' y2='5'%3E%3Cstop stop-color='rgba(254,164,164,0)' offset='0'/%3E%3Cstop stop-color='rgba(252,117,117,0.5)' offset='0.125'/%3E%3Cstop stop-color='rgba(250,70,70,1)' offset='0.25'/%3E%3Cstop stop-color='rgba(252,117,117,0.5)' offset='0.425'/%3E%3Cstop stop-color='rgba(254,164,164,0)' offset='0.6'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E");
 }
 
-/* ── white card ──────────────────────────────────────────────────────────── */
 .card {
   position: relative;
   z-index: 1;
@@ -55,7 +49,6 @@ body::after {
   gap: 12px;
 }
 
-/* ── shared header pill ───────────────────────────────────────────────────── */
 .table-header {
   border-radius: 17px;
   padding: 14px 24px;
@@ -66,29 +59,21 @@ body::after {
   line-height: normal;
   flex-shrink: 0;
 }
-.table-header.dark  { background: #410032; }
-.table-header.pink  { background: #ffdbf1; color: #410032; justify-content: flex-end; }
+.table-header.dark { background: #410032; }
+.table-header.pink { background: #ffdbf1; color: #410032; justify-content: flex-end; }
 
 .header-service { font-weight: 700; white-space: nowrap; }
 .header-right   { display: flex; gap: 34px; align-items: center; text-align: right; }
 
-/* ── column widths (shared) ───────────────────────────────────────────────── */
-.w-what     { width: 240px; flex-shrink: 0; }
-.w-price    { width: 200px; flex-shrink: 0; text-align: right; }
+.w-what  { width: 240px; flex-shrink: 0; }
+.w-price { width: 200px; flex-shrink: 0; text-align: right; }
 
-/* ── service rows ─────────────────────────────────────────────────────────── */
-.rows-wrapper {
-  position: relative;   /* for column highlight overlay */
-  padding: 0 24px;
-}
+.rows-wrapper { position: relative; padding: 0 24px; }
 
-/* gradient highlight on the last (rightmost) price column */
 .col-highlight {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 0; right: 0; bottom: 0;
   width: 224px;
-  bottom: 0;
   border-radius: 24px;
   pointer-events: none;
   background: linear-gradient(
@@ -109,7 +94,7 @@ body::after {
   position: relative;
   z-index: 1;
 }
-.service-row.no-border  { border-bottom: none; }
+.service-row.no-border   { border-bottom: none; }
 .service-row.pink-border { border-bottom: 2px solid #efb3e8; }
 
 .service-name  { font-weight: 500; color: #410032; white-space: nowrap; }
@@ -119,18 +104,14 @@ body::after {
 .what-included { font-weight: 700; color: #172104; }
 .what-excluded { font-weight: 700; color: #ff5853; }
 
-.price-val     { font-weight: 700; color: #410032; }
-.price-dash    { font-weight: 700; color: #410032; }
+.price-val   { font-weight: 700; color: #410032; }
+.price-dash  { font-weight: 700; color: #410032; }
+.price-free  { display: inline-flex; align-items: baseline; gap: 6px; }
+.price-strike { font-weight: 500; color: #959595; text-decoration: line-through; }
+.price-zero  { font-weight: 700; color: #410032; }
 
-/* free product: strikethrough old price + 0 ₽ */
-.price-free    { display: inline-flex; align-items: baseline; gap: 6px; }
-.price-strike  { font-weight: 500; color: #959595; text-decoration: line-through; }
-.price-zero    { font-weight: 700; color: #410032; }
-
-/* ── gap between main table and totals ───────────────────────────────────── */
 .content-gap { display: flex; flex-direction: column; gap: 60px; }
 
-/* ── totals section ───────────────────────────────────────────────────────── */
 .totals-section { display: flex; flex-direction: column; padding: 0 24px; }
 
 .total-row {
@@ -141,193 +122,138 @@ body::after {
   color: #410032;
   line-height: normal;
 }
-.total-row.border-b  { border-bottom: 1px solid #bfbfbf; }
-.total-val.highlight { background: #D8F995; border-radius: 8px; padding: 4px 10px; }
+.total-row.border-b { border-bottom: 1px solid #bfbfbf; }
 .total-label  { font-weight: 500; white-space: nowrap; }
 .total-prices { display: flex; gap: 34px; align-items: center; text-align: right; }
 .total-val    { font-weight: 700; }
+.total-val.highlight { background: #D8F995; border-radius: 8px; padding: 4px 10px; }
 
-/* ── simplified mode extra section ───────────────────────────────────────── */
-.simplified-totals {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.simplified-totals-rows {
-  padding: 0 24px;
-}
+.simplified-totals      { display: flex; flex-direction: column; gap: 12px; }
+.simplified-totals-rows { padding: 0 24px; }
 </style>
 </head>
 <body>
 <div class="bg-noise-3" aria-hidden="true"></div>
+<div class="card" id="card"></div>
 
-<div class="card">
+<script>
+function render(d) {
+  document.body.style.fontSize = d.font_size + 'px';
+  document.getElementById('card').innerHTML =
+    d.mode === 'simplified' ? renderSimplified(d) : renderFull(d);
+}
 
-{# ═══════════════════════════════════════════════════════════════════════════ #}
-{# SIMPLIFIED MODE                                                             #}
-{# ═══════════════════════════════════════════════════════════════════════════ #}
-{% if mode == 'simplified' %}
+function periodCols(d) {
+  return d.periods.map(p =>
+    `<span class="w-price" style="font-weight:700;">${d.period_labels[p]}</span>`
+  ).join('');
+}
 
-  {# ── Block 1: service list, no price columns ── #}
-  <div>
+function whatCell(row) {
+  if (row.is_personal) {
+    const cls = row.is_personal_included ? 'what-included' : 'what-excluded';
+    return `<span class="w-what ${cls}">${row.what_included}</span>`;
+  }
+  return `<span class="w-what what-text">${row.what_included}</span>`;
+}
+
+function priceCells(row, periods) {
+  return periods.map(p => {
+    if (row.is_personal && !row.is_personal_included)
+      return `<span class="w-price price-dash">—</span>`;
+    if (row.is_free) {
+      const orig = (row.original_prices || {})[p] || '';
+      return `<span class="w-price"><span class="price-free"><s class="price-strike">${orig}</s><span class="price-zero">0&nbsp;₽</span></span></span>`;
+    }
+    return `<span class="w-price price-val">${(row.prices || {})[p] || ''}</span>`;
+  }).join('');
+}
+
+function serviceRows(d) {
+  return d.rows.map((row, i) => {
+    const last = i === d.rows.length - 1;
+    const cls = ['service-row', last ? 'no-border' : '', row.is_divider ? 'pink-border' : ''].filter(Boolean).join(' ');
+    return `<div class="${cls}">
+      <span class="service-name">${row.name}</span>
+      <div class="row-right">${whatCell(row)}${priceCells(row, d.periods)}</div>
+    </div>`;
+  }).join('');
+}
+
+function totalsRows(d, highlight) {
+  const vals = (obj, cls) => d.periods.map(p =>
+    `<span class="total-val w-price${cls ? ' ' + cls : ''}">${obj[p] || ''}</span>`
+  ).join('');
+  return `
+    <div class="total-row">
+      <span class="total-label">Скидка</span>
+      <div class="total-prices">${vals(d.discount, '')}</div>
+    </div>
+    <div class="total-row border-b">
+      <span class="total-label">Итого со скидкой</span>
+      <div class="total-prices">${vals(d.total, '')}</div>
+    </div>
+    <div class="total-row">
+      <span class="total-label">Ваша выгода</span>
+      <div class="total-prices">${vals(d.benefit, 'highlight')}</div>
+    </div>`;
+}
+
+function renderFull(d) {
+  const periodHeaders = d.periods.map(p =>
+    `<span class="w-price" style="font-weight:700;">${d.period_labels[p]}</span>`
+  ).join('');
+  return `
     <div class="table-header dark">
       <span class="header-service">Услуга</span>
       <div class="header-right">
         <span class="w-what" style="font-weight:500;">Что входит</span>
+        ${periodHeaders}
       </div>
     </div>
-
-    <div style="padding: 0 24px;">
-      {% for row in rows %}
-      <div class="service-row
-        {%- if loop.last %} no-border{% endif %}
-        {%- if row.is_divider %} pink-border{% endif %}">
-        <span class="service-name">{{ row.name }}</span>
-        <div class="row-right">
-          {% if row.is_personal %}
-            <span class="w-what {% if row.is_personal_included %}what-included{% else %}what-excluded{% endif %}">
-              {{ row.what_included }}
-            </span>
-          {% else %}
-            <span class="w-what what-text">{{ row.what_included }}</span>
-          {% endif %}
-        </div>
+    <div class="content-gap">
+      <div class="rows-wrapper">
+        <div class="col-highlight"></div>
+        ${serviceRows(d)}
       </div>
-      {% endfor %}
+      <div class="totals-section">${totalsRows(d)}</div>
+    </div>`;
+}
+
+function renderSimplified(d) {
+  const whatRows = d.rows.map((row, i) => {
+    const last = i === d.rows.length - 1;
+    const cls = ['service-row', last ? 'no-border' : '', row.is_divider ? 'pink-border' : ''].filter(Boolean).join(' ');
+    return `<div class="${cls}">
+      <span class="service-name">${row.name}</span>
+      <div class="row-right">${whatCell(row)}</div>
+    </div>`;
+  }).join('');
+
+  const periodCols = d.periods.map(p =>
+    `<span class="w-what" style="font-weight:600;">${d.period_labels[p]}</span>`
+  ).join('');
+
+  return `
+    <div>
+      <div class="table-header dark">
+        <span class="header-service">Услуга</span>
+        <div class="header-right"><span class="w-what" style="font-weight:500;">Что входит</span></div>
+      </div>
+      <div style="padding:0 24px;">${whatRows}</div>
     </div>
-  </div>
-
-  {# ── Block 2: period header + totals ── #}
-  <div class="simplified-totals">
-    <div class="table-header pink">
-      <div class="header-right">
-        {% for period in periods %}
-        <span class="w-what" style="font-weight:600;">{{ period_labels[period] }}</span>
-        {% endfor %}
+    <div class="simplified-totals">
+      <div class="table-header pink">
+        <div class="header-right">${periodCols}</div>
       </div>
-    </div>
+      <div class="simplified-totals-rows">${totalsRows(d, true)}</div>
+    </div>`;
+}
 
-    <div class="simplified-totals-rows">
-      <div class="total-row">
-        <span class="total-label">Скидка</span>
-        <div class="total-prices">
-          {% for period in periods %}
-          <span class="total-val w-price">{{ discount[period] }}</span>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="total-row border-b">
-        <span class="total-label">Итого со скидкой</span>
-        <div class="total-prices">
-          {% for period in periods %}
-          <span class="total-val w-price">{{ total[period] }}</span>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="total-row">
-        <span class="total-label">Ваша выгода</span>
-        <div class="total-prices">
-          {% for period in periods %}
-          <span class="total-val w-price highlight">{{ benefit[period] }}</span>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-  </div>
-
-{# ═══════════════════════════════════════════════════════════════════════════ #}
-{# FULL / SHORT MODE                                                           #}
-{# ═══════════════════════════════════════════════════════════════════════════ #}
-{% else %}
-
-  {# ── header ── #}
-  <div class="table-header dark">
-    <span class="header-service">Услуга</span>
-    <div class="header-right">
-      <span class="w-what" style="font-weight:500;">Что входит</span>
-      {% for period in periods %}
-      <span class="w-price" style="font-weight:700;">{{ period_labels[period] }}</span>
-      {% endfor %}
-    </div>
-  </div>
-
-  {# ── main table + totals ── #}
-  <div class="content-gap">
-
-    {# services with column-highlight overlay #}
-    <div class="rows-wrapper">
-      {% if periods|length > 0 %}
-      <div class="col-highlight"></div>
-      {% endif %}
-
-      {% for row in rows %}
-      <div class="service-row
-        {%- if loop.last %} no-border{% endif %}
-        {%- if row.is_divider %} pink-border{% endif %}">
-
-        <span class="service-name">{{ row.name }}</span>
-
-        <div class="row-right">
-          {# "Что входит" cell #}
-          {% if row.is_personal %}
-            <span class="w-what {% if row.is_personal_included %}what-included{% else %}what-excluded{% endif %}">
-              {{ row.what_included }}
-            </span>
-          {% else %}
-            <span class="w-what what-text">{{ row.what_included }}</span>
-          {% endif %}
-
-          {# price cells #}
-          {% for period in periods %}
-            {% if row.is_personal and not row.is_personal_included %}
-              <span class="w-price price-dash">—</span>
-            {% elif row.is_free %}
-              <span class="w-price">
-                <span class="price-free">
-                  <s class="price-strike">{{ row.original_prices.get(period, '') }}</s>
-                  <span class="price-zero">0&nbsp;₽</span>
-                </span>
-              </span>
-            {% else %}
-              <span class="w-price price-val">{{ row.prices.get(period, '') }}</span>
-            {% endif %}
-          {% endfor %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-
-    {# totals #}
-    <div class="totals-section">
-      <div class="total-row">
-        <span class="total-label">Скидка</span>
-        <div class="total-prices">
-          {% for period in periods %}
-          <span class="total-val w-price">{{ discount[period] }}</span>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="total-row border-b">
-        <span class="total-label">Итого со скидкой</span>
-        <div class="total-prices">
-          {% for period in periods %}
-          <span class="total-val w-price">{{ total[period] }}</span>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="total-row">
-        <span class="total-label">Ваша выгода</span>
-        <div class="total-prices">
-          {% for period in periods %}
-          <span class="total-val w-price highlight">{{ benefit[period] }}</span>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-
-  </div>{# /content-gap #}
-
-{% endif %}
-</div>{# /card #}
+// receive data from parent
+window.addEventListener('message', e => {
+  if (e.data && e.data.type === 'render') render(e.data.data);
+});
+</script>
 </body>
 </html>

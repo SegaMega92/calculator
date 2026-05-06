@@ -17,24 +17,11 @@ body {
   padding: 48px 16px 64px;
 }
 
-.shell {
-  width: 100%;
-  max-width: 640px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
+.shell { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 24px; }
 
-/* ── header ── */
-.logo {
-  font-size: 22px;
-  font-weight: 700;
-  color: #410032;
-  letter-spacing: -0.5px;
-}
+.logo { font-size: 22px; font-weight: 700; color: #410032; letter-spacing: -0.5px; }
 .logo span { color: #c060a8; }
 
-/* ── card ── */
 .card {
   background: #fff;
   border-radius: 24px;
@@ -45,13 +32,8 @@ body {
   gap: 24px;
 }
 
-h1 {
-  font-size: 20px;
-  font-weight: 700;
-  color: #410032;
-}
+h1 { font-size: 20px; font-weight: 700; color: #410032; }
 
-/* ── field ── */
 .field { display: flex; flex-direction: column; gap: 8px; }
 label { font-size: 13px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: .05em; }
 
@@ -68,11 +50,10 @@ input[type="text"] {
 input[type="text"]:focus { border-color: #c060a8; }
 input[type="text"]::placeholder { color: #bbb; }
 
-/* ── toggle groups ── */
 .toggles { display: flex; gap: 8px; flex-wrap: wrap; }
 
-.toggle input { display: none; }
-.toggle label {
+.toggle input, .check-toggle input { display: none; }
+.toggle label, .check-toggle label {
   display: inline-block;
   padding: 8px 18px;
   border-radius: 100px;
@@ -82,16 +63,14 @@ input[type="text"]::placeholder { color: #bbb; }
   color: #666;
   cursor: pointer;
   transition: all .15s;
-  text-transform: none;
-  letter-spacing: 0;
 }
-.toggle input:checked + label {
+.toggle input:checked + label,
+.check-toggle input:checked + label {
   background: #410032;
   border-color: #410032;
   color: #fff;
 }
 
-/* ── button ── */
 .btn {
   padding: 14px 28px;
   background: #410032;
@@ -111,7 +90,6 @@ input[type="text"]::placeholder { color: #bbb; }
 .btn:active { transform: scale(.98); }
 .btn:disabled { background: #c9a8c0; cursor: not-allowed; transform: none; }
 
-/* ── spinner ── */
 .spinner {
   width: 18px; height: 18px;
   border: 2.5px solid rgba(255,255,255,.4);
@@ -124,7 +102,6 @@ input[type="text"]::placeholder { color: #bbb; }
 .btn.loading .btn-text { opacity: .7; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ── error ── */
 .error {
   background: #fff0f0;
   border: 1.5px solid #ffc0c0;
@@ -137,26 +114,26 @@ input[type="text"]::placeholder { color: #bbb; }
 .error.visible { display: block; }
 
 /* ── preview ── */
-.preview-wrap {
-  display: none;
-  flex-direction: column;
-  gap: 12px;
-}
+.preview-wrap { display: none; flex-direction: column; gap: 12px; }
 .preview-wrap.visible { display: flex; }
+.preview-label { font-size: 13px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: .05em; }
 
-.preview-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-}
-
-.preview-img {
+/* scaled slide container */
+.slide-preview {
   width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
   border-radius: 12px;
   box-shadow: 0 2px 16px rgba(65,0,50,.12);
-  display: block;
+  position: relative;
+}
+.slide-preview iframe {
+  width: 1920px;
+  height: 1080px;
+  border: none;
+  transform-origin: top left;
+  position: absolute;
+  top: 0; left: 0;
 }
 
 .download-btn {
@@ -176,25 +153,7 @@ input[type="text"]::placeholder { color: #bbb; }
   width: fit-content;
 }
 .download-btn:hover { background: #ede0fc; }
-
-/* ── checkbox toggles ── */
-.check-toggle input { display: none; }
-.check-toggle label {
-  display: inline-block;
-  padding: 8px 18px;
-  border-radius: 100px;
-  border: 1.5px solid #e8d5f0;
-  font-size: 14px;
-  font-weight: 500;
-  color: #666;
-  cursor: pointer;
-  transition: all .15s;
-}
-.check-toggle input:checked + label {
-  background: #410032;
-  border-color: #410032;
-  color: #fff;
-}
+.download-btn:disabled { opacity: .5; cursor: not-allowed; }
 </style>
 </head>
 <body>
@@ -247,24 +206,6 @@ input[type="text"]::placeholder { color: #bbb; }
       </div>
     </div>
 
-    <div class="field">
-      <label>Формат</label>
-      <div class="toggles">
-        <div class="toggle">
-          <input type="radio" name="format" id="fmt-jpeg" value="jpeg" checked>
-          <label for="fmt-jpeg">JPEG</label>
-        </div>
-        <div class="toggle">
-          <input type="radio" name="format" id="fmt-pptx" value="pptx">
-          <label for="fmt-pptx">PPTX</label>
-        </div>
-        <div class="toggle">
-          <input type="radio" name="format" id="fmt-html" value="html">
-          <label for="fmt-html">HTML (превью)</label>
-        </div>
-      </div>
-    </div>
-
     <button class="btn" id="generate-btn" onclick="generate()">
       <div class="spinner"></div>
       <span class="btn-text">Сгенерировать</span>
@@ -275,76 +216,111 @@ input[type="text"]::placeholder { color: #bbb; }
 
   <div class="preview-wrap" id="preview-wrap">
     <div class="preview-label">Результат</div>
-    <img class="preview-img" id="preview-img" src="" alt="Слайд" style="display:none">
-    <iframe id="preview-iframe" style="width:100%;height:360px;border:none;border-radius:12px;display:none;box-shadow:0 2px 16px rgba(65,0,50,.12)"></iframe>
-    <a class="download-btn" id="download-link" href="#" download>
-      ↓ Скачать файл
-    </a>
+    <div class="slide-preview" id="slide-preview">
+      <iframe id="slide-frame" src="/slide"></iframe>
+    </div>
+    <button class="download-btn" id="download-btn" onclick="downloadJpeg()">
+      ↓ Скачать JPEG
+    </button>
   </div>
 
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+let _slideData = null;
+
+// scale iframe to fit preview container
+function scaleFrame() {
+  const preview = document.getElementById('slide-preview');
+  const frame = document.getElementById('slide-frame');
+  const scale = preview.clientWidth / 1920;
+  frame.style.transform = `scale(${scale})`;
+  preview.style.height = (1080 * scale) + 'px';
+}
+window.addEventListener('resize', scaleFrame);
+
 async function generate() {
   const url = document.getElementById('sheet_url').value.trim();
   const mode = document.querySelector('input[name="mode"]:checked').value;
-  const format = document.querySelector('input[name="format"]:checked').value;
   const periods = [...document.querySelectorAll('input[name="period"]:checked')].map(el => el.value);
   const btn = document.getElementById('generate-btn');
   const errBox = document.getElementById('error-box');
-  const previewWrap = document.getElementById('preview-wrap');
-  const previewImg = document.getElementById('preview-img');
-  const previewIframe = document.getElementById('preview-iframe');
-  const downloadLink = document.getElementById('download-link');
 
   if (!url) { showError('Вставьте ссылку на таблицу'); return; }
   if (!periods.length) { showError('Выберите хотя бы один период'); return; }
 
-  // reset
   errBox.className = 'error';
-  previewWrap.className = 'preview-wrap';
-  previewImg.style.display = 'none';
-  previewIframe.style.display = 'none';
   btn.className = 'btn loading';
   btn.disabled = true;
 
   try {
-    const resp = await fetch('/generate', {
+    const resp = await fetch('/data', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sheet_url: url, mode, format, periods }),
+      body: JSON.stringify({ sheet_url: url, mode, periods }),
     });
 
     if (!resp.ok) {
-      const data = await resp.json().catch(() => ({}));
-      throw new Error(data.detail || `Ошибка ${resp.status}`);
+      const d = await resp.json().catch(() => ({}));
+      throw new Error(d.detail || `Ошибка ${resp.status}`);
     }
 
-    const blob = await resp.blob();
-    const objectUrl = URL.createObjectURL(blob);
+    _slideData = await resp.json();
 
-    if (format === 'jpeg') {
-      previewImg.src = objectUrl;
-      previewImg.style.display = 'block';
-      downloadLink.href = objectUrl;
-      downloadLink.download = 'slide.jpg';
-    } else if (format === 'html') {
-      previewIframe.src = objectUrl;
-      previewIframe.style.display = 'block';
-      downloadLink.href = objectUrl;
-      downloadLink.download = 'slide.html';
+    // send to iframe
+    const frame = document.getElementById('slide-frame');
+    const send = () => frame.contentWindow.postMessage({ type: 'render', data: _slideData }, '*');
+
+    if (frame.contentDocument && frame.contentDocument.readyState === 'complete') {
+      send();
     } else {
-      downloadLink.href = objectUrl;
-      downloadLink.download = 'slide.pptx';
+      frame.onload = send;
     }
 
-    previewWrap.className = 'preview-wrap visible';
+    scaleFrame();
+    document.getElementById('preview-wrap').className = 'preview-wrap visible';
 
   } catch (err) {
     showError(err.message);
   } finally {
     btn.className = 'btn';
     btn.disabled = false;
+  }
+}
+
+async function downloadJpeg() {
+  if (!_slideData) return;
+  const btn = document.getElementById('download-btn');
+  btn.disabled = true;
+  btn.textContent = 'Генерирую…';
+
+  try {
+    const frame = document.getElementById('slide-frame');
+    const frameBody = frame.contentDocument.body;
+
+    const canvas = await html2canvas(frameBody, {
+      width: 1920,
+      height: 1080,
+      scale: 1,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: null,
+    });
+
+    canvas.toBlob(blob => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'slide.jpg';
+      a.click();
+      btn.disabled = false;
+      btn.textContent = '↓ Скачать JPEG';
+    }, 'image/jpeg', 0.95);
+
+  } catch (e) {
+    showError('Ошибка при генерации: ' + e.message);
+    btn.disabled = false;
+    btn.textContent = '↓ Скачать JPEG';
   }
 }
 
